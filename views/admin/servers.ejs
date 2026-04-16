@@ -1,0 +1,82 @@
+<%- include('../partials/header') %>
+
+<h1>Управление серверами</h1>
+
+<h3>Добавить сервер</h3>
+<form action="/admin/servers" method="POST">
+  <div class="mb-3">
+    <label class="form-label">Название сервера</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Игра</label>
+    <select name="game" class="form-select" required>
+      <option value="">-- Выберите игру --</option>
+      <% games.forEach(game => { %>
+        <option value="<%= game._id %>"><%= game.title %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">IP:Port</label>
+    <input type="text" name="ip" class="form-control" placeholder="например, 192.168.1.1:27015" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Статус</label>
+    <select name="status" class="form-select">
+      <option value="online">Онлайн</option>
+      <option value="offline" selected>Офлайн</option>
+    </select>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Текущих игроков</label>
+      <input type="number" name="players" class="form-control" value="0" min="0">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Макс. игроков</label>
+      <input type="number" name="maxPlayers" class="form-control" value="0" min="0">
+    </div>
+  </div>
+  <button type="submit" class="btn btn-success">Добавить сервер</button>
+</form>
+
+<h3 class="mt-5">Список серверов</h3>
+<% if (servers.length > 0) { %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Название</th>
+        <th>Игра</th>
+        <th>IP</th>
+        <th>Статус</th>
+        <th>Игроки</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% servers.forEach(server => { %>
+        <tr>
+          <td><%= server.name %></td>
+          <td><%= server.game ? server.game.title : 'Не указана' %></td>
+          <td><%= server.ip %></td>
+          <td>
+            <span class="badge bg-<%= server.status === 'online' ? 'success' : 'danger' %>">
+              <%= server.status === 'online' ? 'Онлайн' : 'Офлайн' %>
+            </span>
+          </td>
+          <td><%= server.players %>/<%= server.maxPlayers %></td>
+          <td>
+            <form action="/admin/servers/<%= server._id %>/delete" method="POST" onsubmit="return confirm('Удалить сервер?');">
+              <button type="submit" class="btn btn-sm btn-danger">Удалить</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } else { %>
+  <p>Серверов пока нет.</p>
+<% } %>
+
+<%- include('../partials/footer') %>

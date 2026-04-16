@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<h1>Игровые сервера</h1>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Название</th>
+      <th>Игра</th>
+      <th>IP:Port</th>
+      <th>Статус</th>
+      <th>Игроки</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% servers.forEach(server => { %>
+      <tr>
+        <td><%= server.name %></td>
+        <td><%= server.game ? server.game.title : 'Не указана' %></td>
+        <td><%= server.ip %></td>
+        <td>
+          <span class="badge bg-<%= server.status === 'online' ? 'success' : 'danger' %>">
+            <%= server.status === 'online' ? 'Онлайн' : 'Офлайн' %>
+          </span>
+        </td>
+        <td><%= server.players %>/<%= server.maxPlayers %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('partials/footer') %>

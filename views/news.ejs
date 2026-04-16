@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h1>Новости</h1>
+<div class="list-group">
+  <% news.forEach(item => { %>
+    <a href="/news/<%= item._id %>" class="list-group-item list-group-item-action">
+      <h5><%= item.title %></h5>
+      <small><%= item.createdAt.toLocaleDateString() %></small>
+      <p><%= item.content.substring(0, 150) %>...</p>
+    </a>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

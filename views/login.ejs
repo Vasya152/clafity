@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h2>Вход</h2>
+<% if (typeof error !== 'undefined') { %>
+  <div class="alert alert-danger"><%= error %></div>
+<% } %>
+<form action="/auth/login" method="POST">
+  <div class="mb-3">
+    <label>Email</label>
+    <input type="email" name="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Пароль</label>
+    <input type="password" name="password" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Войти</button>
+  <a href="/auth/register" class="btn btn-link">Нет аккаунта? Регистрация</a>
+</form>
+<%- include('partials/footer') %>

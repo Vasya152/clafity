@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<h1><%= news.title %></h1>
+<p class="text-muted"><%= news.createdAt.toLocaleString() %></p>
+<% if (news.imageUrl) { %>
+  <img src="<%= news.imageUrl %>" class="img-fluid mb-3" alt="<%= news.title %>">
+<% } %>
+<div><%- news.content %></div>
+<a href="/news" class="btn btn-secondary mt-3">← Назад к новостям</a>
+<%- include('partials/footer') %>

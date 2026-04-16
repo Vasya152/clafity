@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h1>Наши игры</h1>
+<div class="row">
+  <% games.forEach(game => { %>
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <% if (game.imageUrl) { %>
+          <img src="<%= game.imageUrl %>" class="card-img-top" alt="<%= game.title %>">
+        <% } %>
+        <div class="card-body">
+          <h5><%= game.title %></h5>
+          <p><%= game.description %></p>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>
